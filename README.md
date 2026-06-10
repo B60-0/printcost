@@ -93,6 +93,14 @@ Includes Bambu Lab and Prusa presets. Preset wattage values are practical estima
 
 The CLI and web demo are separate. To run the static demo locally:
 
+Public demo:
+
+```text
+https://b60-0.github.io/printcost/web/
+```
+
+Local demo:
+
 ```bash
 python3 -m http.server 8080
 ```
