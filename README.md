@@ -11,6 +11,8 @@ printcost --grams 82 --hours 5.5 --printer prusa-mk4s
 ![Python](https://img.shields.io/badge/python-3.9%2B-2f6f5e)
 ![License](https://img.shields.io/badge/license-MIT-2f6f5e)
 
+<img src="docs/assets/printcost-tui.svg" alt="Print Cost TUI preview" width="860">
+
 </div>
 
 ## Install
@@ -40,7 +42,7 @@ python -m pip install -e .
 
 ## Use
 
-Wizard mode:
+Wizard TUI:
 
 ```bash
 printcost

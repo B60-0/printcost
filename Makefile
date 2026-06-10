@@ -1,19 +1,23 @@
-.PHONY: test build install-dev web sync-web-presets check-web-presets
+.PHONY: test build install-dev web sync-web-presets check-web-presets screenshot
+PYTHON ?= python3
 
 test:
-	PYTHONPATH=src python3 -m unittest
+	PYTHONPATH=src $(PYTHON) -m unittest
 
 build:
-	python3 -m build
+	$(PYTHON) -m build
 
 install-dev:
-	python3 -m pip install -e .
+	$(PYTHON) -m pip install -e .
 
 web:
-	python3 -m http.server 8080
+	$(PYTHON) -m http.server 8080
 
 sync-web-presets:
-	python3 tools/sync_web_presets.py
+	$(PYTHON) tools/sync_web_presets.py
 
 check-web-presets:
-	python3 tools/check_web_presets.py
+	$(PYTHON) tools/check_web_presets.py
+
+screenshot:
+	PYTHONPATH=src $(PYTHON) tools/render_tui_preview.py

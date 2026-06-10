@@ -4,6 +4,11 @@ import argparse
 import json
 import sys
 
+from rich import box
+from rich.panel import Panel
+from rich.table import Table
+from rich.text import Text
+
 from .calculator import CostInput, calculate_cost
 from .config import (
     ConfigError,
@@ -13,7 +18,7 @@ from .config import (
     settings_for_display,
     update_setting,
 )
-from .formatting import Palette, format_breakdown, fmt_money, fmt_number, supports_color
+from .formatting import fmt_money, fmt_number
 from .printers import (
     find_printer,
     load_printers,
@@ -22,7 +27,23 @@ from .printers import (
     printers_for,
     require_printer,
 )
+from .tui import (
+    make_console,
+    print_choice_menu,
+    print_result,
+    print_step,
+    print_wizard_header,
+    prompt_bool,
+    prompt_float,
+    prompt_text,
+    render_printers_table,
+    render_result_panel,
+    render_settings_table,
+)
 from .timeparse import TimeParseError, parse_time_to_hours
+
+
+CONSOLE = make_console()
 
 
 def main(argv=None):
@@ -129,9 +150,9 @@ def run_calculation(args):
         payload["config_path"] = str(config_path())
         print(json.dumps(payload, indent=2, sort_keys=True))
     else:
-        print(format_breakdown(result, supports_color()))
+        CONSOLE.print(render_result_panel(result))
         if args.save_defaults:
-            print("Saved defaults to %s" % config_path())
+            CONSOLE.print("Saved defaults to %s" % config_path(), style="muted")
     return 0
 
 
@@ -261,11 +282,7 @@ def run_settings(args):
 
 
 def print_settings(settings):
-    color = supports_color()
-    palette = Palette(color)
-    print(palette.bold("Print Cost Settings"))
-    print("Config: %s" % config_path())
-    print("")
+    rows = []
     display = settings_for_display(settings)
     for key, value in display.items():
         if key == "filament":
@@ -282,7 +299,8 @@ def print_settings(settings):
             value = fmt_money(value, settings.currency_symbol)
         elif key == "watts" and isinstance(value, float):
             value = "%sW" % fmt_number(value)
-        print("%-16s %s" % (key + ":", value))
+        rows.append((key, value))
+    CONSOLE.print(render_settings_table(settings, config_path(), rows))
 
 
 def run_printers(args):
@@ -315,61 +333,48 @@ def run_printers(args):
 
 
 def print_printers(selected_id=""):
-    color = supports_color()
-    palette = Palette(color)
-    print(palette.bold("Printer Presets"))
-    print("%-24s %-34s %8s   %-10s" % ("ID", "Name", "Watts", "Confidence"))
-    print("-" * 82)
-    current_group = None
-    for printer in load_printers():
-        group = "%s / %s" % (printer.brand, printer.family)
-        if group != current_group:
-            if current_group is not None:
-                print("")
-            print(palette.dim(group) if color else group)
-            current_group = group
-        marker = "*" if printer.id == selected_id else " "
-        print(
-            "%s %-22s %-34s %8s   %-10s"
-            % (
-                marker,
-                printer.id,
-                printer.display_name,
-                fmt_number(printer.estimated_average_watts),
-                printer.confidence,
-            )
-        )
-    print("")
-    print("Use 'printcost printers show <id>' for notes and sources.")
+    CONSOLE.print(render_printers_table(load_printers(), selected_id))
+    CONSOLE.print("Use 'printcost printers show <id>' for notes and sources.", style="muted")
 
 
 def print_printer(printer):
-    print("%s" % printer.display_name)
-    print("ID: %s" % printer.id)
-    print("Brand: %s" % printer.brand)
-    print("Family: %s" % printer.family)
-    print("Estimated average watts: %sW" % fmt_number(printer.estimated_average_watts))
-    print("Confidence: %s" % printer.confidence)
-    print("Notes: %s" % printer.notes)
-    print("Sources:")
-    for source in printer.sources:
-        print("  - %s" % source)
+    table = Table.grid(expand=True)
+    table.add_column(width=24, style="muted")
+    table.add_column(ratio=1)
+    table.add_row("ID", printer.id)
+    table.add_row("Brand", printer.brand)
+    table.add_row("Family", printer.family)
+    table.add_row("Estimated watts", "%sW" % fmt_number(printer.estimated_average_watts))
+    table.add_row("Confidence", printer.confidence)
+    table.add_row("Notes", printer.notes)
+    sources = "\n".join(printer.sources)
+    table.add_row("Sources", sources)
+    CONSOLE.print(
+        Panel(
+            table,
+            title=Text(printer.display_name, style="brand"),
+            border_style="panel.border",
+            box=box.ROUNDED,
+            padding=(1, 2),
+        )
+    )
 
 
 def run_interactive(advanced=False):
     settings = load_settings()
-    color = supports_color()
-    palette = Palette(color)
-    print(palette.bold("Print Cost"))
-    print("Quick 3D print cost calculator. Press Enter to accept defaults.")
-    print("")
+    print_wizard_header(CONSOLE, advanced)
 
+    print_step(CONSOLE, 1, 5, "Print material", "Start with the amount of filament used.")
     grams = ask_float("Filament used in grams", required=True, minimum=0.0, strict=True)
+
+    print_step(CONSOLE, 2, 5, "Filament price", "Use the saved price or enter the spool price per kg.")
     filament_price = ask_float(
         "Filament price per kg",
         default=settings.filament_price_per_kg,
         minimum=0.0,
     )
+
+    print_step(CONSOLE, 3, 5, "Electricity", "Skip this for a fast filament-only estimate.")
     include_electricity = ask_bool(
         "Include electricity cost",
         default=settings.include_electricity,
@@ -380,6 +385,7 @@ def run_interactive(advanced=False):
     printer = None
     electricity_price = settings.electricity_price_per_kwh
     if include_electricity:
+        print_step(CONSOLE, 4, 5, "Runtime and wattage", "Choose a preset or enter measured watts.")
         hours = ask_time("Print time")
         watts, printer = ask_printer_or_watts(settings)
         electricity_price = ask_float(
@@ -387,6 +393,9 @@ def run_interactive(advanced=False):
             default=settings.electricity_price_per_kwh,
             minimum=0.0,
         )
+
+    if not include_electricity:
+        print_step(CONSOLE, 4, 5, "Runtime and wattage", "Skipped for this estimate.")
 
     extras = {
         "machine_hourly": settings.machine_hourly,
@@ -403,6 +412,7 @@ def run_interactive(advanced=False):
         extras["tax_percent"] = ask_float("Tax percentage", default=extras["tax_percent"], minimum=0.0)
         extras["markup_percent"] = ask_float("Markup percentage", default=extras["markup_percent"], minimum=0.0)
 
+    print_step(CONSOLE, 5, 5, "Estimate", "Here is the final breakdown.")
     result = calculate_cost(
         CostInput(
             grams=grams,
@@ -417,56 +427,32 @@ def run_interactive(advanced=False):
             **extras
         )
     )
-    print("")
-    print(format_breakdown(result, color))
+    print_result(CONSOLE, result)
     return 0
 
 
 def ask_float(prompt, default=None, required=False, minimum=None, strict=False):
-    while True:
-        suffix = ""
-        if default is not None:
-            suffix = " [%s]" % fmt_number(default)
-        raw = input("%s%s: " % (prompt, suffix)).strip()
-        if not raw and default is not None:
-            return float(default)
-        if not raw and not required:
-            return 0.0
-        try:
-            value = float(raw)
-        except ValueError:
-            print("Please enter a number.")
-            continue
-        if minimum is not None:
-            if strict and value <= minimum:
-                print("Please enter a number greater than %s." % fmt_number(minimum))
-                continue
-            if not strict and value < minimum:
-                print("Please enter a number at least %s." % fmt_number(minimum))
-                continue
-        return value
+    return prompt_float(
+        CONSOLE,
+        prompt,
+        default=default,
+        required=required,
+        minimum=minimum,
+        strict=strict,
+    )
 
 
 def ask_bool(prompt, default=False):
-    default_text = "Y/n" if default else "y/N"
-    while True:
-        raw = input("%s [%s]: " % (prompt, default_text)).strip().lower()
-        if not raw:
-            return bool(default)
-        if raw in ("y", "yes", "true", "on", "1"):
-            return True
-        if raw in ("n", "no", "false", "off", "0"):
-            return False
-        print("Please answer yes or no.")
+    return prompt_bool(CONSOLE, prompt, default=default)
 
 
 def ask_time(prompt):
     while True:
-        raw = input("%s (5.5, 5h30m, 330m, 5:30): " % prompt).strip()
+        raw = prompt_text(CONSOLE, "%s (5.5, 5h30m, 330m, 5:30)" % prompt)
         try:
             return parse_time_to_hours(raw)
         except TimeParseError as exc:
-            print(str(exc))
+            CONSOLE.print(str(exc), style="error")
 
 
 def ask_printer_or_watts(settings):
@@ -524,8 +510,8 @@ def ask_printer_or_watts(settings):
 
 def choose_printer_menu(settings, allow_manual=False, allow_clear=False):
     selected = find_printer(settings.selected_printer) if settings else None
-    print("")
-    print("Choose a printer preset. This is optional and only affects electricity estimates.")
+    CONSOLE.print()
+    CONSOLE.print("Choose a printer preset. This is optional and only affects electricity estimates.", style="muted")
 
     brand_options = [{"label": brand, "value": brand} for brand in printer_brands()]
     if allow_manual:
@@ -553,7 +539,7 @@ def choose_printer_menu(settings, allow_manual=False, allow_clear=False):
     models = printers_for(brand, family)
     if len(models) == 1:
         printer = models[0]
-        print("Selected %s." % printer.display_name)
+        CONSOLE.print("Selected %s." % printer.display_name, style="accent")
         return {"kind": "printer", "printer": printer}
 
     model_options = [
@@ -584,15 +570,15 @@ def ask_choice(prompt, options, default_value=None):
             default_index = index
             break
 
-    print("")
-    print(prompt)
-    for index, option in enumerate(options, start=1):
-        marker = " *" if index == default_index else "  "
-        print("%s %2d. %s" % (marker, index, option["label"]))
+    CONSOLE.print()
+    print_choice_menu(CONSOLE, prompt, options, default_index)
 
     while True:
-        suffix = " [%d]" % default_index if default_index else ""
-        raw = input("Select%s: " % suffix).strip().lower()
+        raw = prompt_text(
+            CONSOLE,
+            "Select",
+            default=str(default_index) if default_index else None,
+        ).lower()
         if not raw and default_index:
             return options[default_index - 1]["value"]
         if raw in ("q", "quit", "c", "cancel"):
@@ -600,11 +586,11 @@ def ask_choice(prompt, options, default_value=None):
         try:
             selected = int(raw)
         except ValueError:
-            print("Enter a number, or 'q' to cancel.")
+            CONSOLE.print("Enter a number, or 'q' to cancel.", style="error")
             continue
         if 1 <= selected <= len(options):
             return options[selected - 1]["value"]
-        print("Choose a number from 1 to %d." % len(options))
+        CONSOLE.print("Choose a number from 1 to %d." % len(options), style="error")
 
 
 def apply_printer_choice(settings, choice):

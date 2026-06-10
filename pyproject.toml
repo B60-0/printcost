@@ -27,7 +27,9 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
   "Topic :: Utilities"
 ]
-dependencies = []
+dependencies = [
+  "rich>=13.7,<15"
+]
 
 [project.urls]
 Homepage = "https://github.com/B60-0/printcost"
