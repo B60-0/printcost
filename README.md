@@ -40,11 +40,13 @@ python -m pip install -e .
 
 ## Use
 
-Interactive calculator:
+Wizard mode:
 
 ```bash
 printcost
 ```
+
+It walks through grams, filament price, electricity, print time, and printer wattage. Printer selection uses numbered brand/model options, and Enter accepts saved defaults where available.
 
 Quick estimates:
 

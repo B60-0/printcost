@@ -472,42 +472,54 @@ def ask_time(prompt):
 def ask_printer_or_watts(settings):
     default_printer = find_printer(settings.selected_printer)
     default_watts = settings.manual_watts if settings.manual_watts > 0 else None
+
     while True:
-        default = None
+        options = []
         if default_printer:
-            default = default_printer.id
-        elif default_watts:
-            default = "%sW" % fmt_number(default_watts)
-        suffix = " [%s]" % default if default else ""
-        raw = input("Printer preset, watts, or menu%s (? to list): " % suffix).strip()
-        if not raw and default_printer:
-            return default_printer.estimated_average_watts, default_printer
-        if not raw and default_watts:
-            return default_watts, None
-        if raw == "?":
-            print("")
-            print_printers(settings.selected_printer)
-            print("")
+            options.append(
+                {
+                    "label": "Use saved printer: %s (%sW)" % (
+                        default_printer.display_name,
+                        fmt_number(default_printer.estimated_average_watts),
+                    ),
+                    "value": "default",
+                }
+            )
+        if default_watts:
+            options.append(
+                {
+                    "label": "Use saved manual watts: %sW" % fmt_number(default_watts),
+                    "value": "default",
+                }
+            )
+
+        options.extend(
+            [
+                {"label": "Choose printer preset", "value": "preset"},
+                {"label": "Enter manual watts", "value": "manual"},
+            ]
+        )
+
+        default_value = "default" if default_printer or default_watts else "preset"
+        choice = ask_choice("Printer wattage", options, default_value=default_value)
+        if not choice:
             continue
-        if raw.lower() in ("menu", "choose", "select"):
-            choice = choose_printer_menu(settings, allow_manual=True, allow_clear=False)
-            if not choice:
+
+        if choice == "default" and default_printer:
+            return default_printer.estimated_average_watts, default_printer
+        if choice == "default" and default_watts:
+            return default_watts, None
+
+        if choice == "preset":
+            preset_choice = choose_printer_menu(settings, allow_manual=False, allow_clear=False)
+            if not preset_choice:
                 continue
-            if choice["kind"] == "manual":
-                return choice["watts"], None
-            return choice["printer"].estimated_average_watts, choice["printer"]
-        try:
-            watts = float(raw.lower().rstrip("w"))
-            if watts <= 0:
-                print("Watts must be greater than zero.")
-                continue
-            return watts, None
-        except ValueError:
-            pass
-        printer = find_printer(raw)
-        if printer:
+            printer = preset_choice["printer"]
             return printer.estimated_average_watts, printer
-        print("Unknown printer. Type ? to list presets, or enter watts like 120.")
+
+        if choice == "manual":
+            watts = ask_float("Manual average watts", required=True, minimum=0.0, strict=True)
+            return watts, None
 
 
 def choose_printer_menu(settings, allow_manual=False, allow_clear=False):
