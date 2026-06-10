@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Print Cost web demo for estimating 3D print costs.">
+    <title>Print Cost Demo</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <strong>Print Cost</strong>
+        <span>Web demo</span>
+      </div>
+      <code>printcost --grams 82</code>
+    </header>
+
+    <main class="workspace">
+      <section class="panel inputs-panel" aria-labelledby="estimate-title">
+        <div class="panel-header">
+          <h1 id="estimate-title">Estimate</h1>
+          <button id="reset" type="button">Reset</button>
+        </div>
+
+        <form id="estimate-form">
+          <div class="field-grid two">
+            <label>
+              <span>Filament used</span>
+              <div class="with-unit">
+                <input id="grams" name="grams" type="number" inputmode="decimal" min="0" step="0.1" value="82">
+                <span>g</span>
+              </div>
+            </label>
+
+            <label>
+              <span>Filament price</span>
+              <div class="with-unit">
+                <span>$</span>
+                <input id="filament" name="filament" type="number" inputmode="decimal" min="0" step="0.01" value="20">
+                <span>/kg</span>
+              </div>
+            </label>
+          </div>
+
+          <label class="toggle-row">
+            <input id="include-electricity" name="includeElectricity" type="checkbox" checked>
+            <span>Include electricity</span>
+          </label>
+
+          <div id="electricity-section" class="section-block">
+            <div class="field-grid three">
+              <label>
+                <span>Print time</span>
+                <input id="time" name="time" type="text" value="5h30m" autocomplete="off">
+              </label>
+
+              <label>
+                <span>Electricity rate</span>
+                <div class="with-unit">
+                  <span>$</span>
+                  <input id="kwh" name="kwh" type="number" inputmode="decimal" min="0" step="0.01" value="0.18">
+                  <span>/kWh</span>
+                </div>
+              </label>
+
+              <label>
+                <span>Currency</span>
+                <input id="currency" name="currency" type="text" value="$" maxlength="4">
+              </label>
+            </div>
+
+            <div class="printer-picker">
+              <label>
+                <span>Brand</span>
+                <select id="brand"></select>
+              </label>
+
+              <label>
+                <span>Model family</span>
+                <select id="family"></select>
+              </label>
+
+              <label>
+                <span>Model</span>
+                <select id="printer"></select>
+              </label>
+            </div>
+
+            <label class="toggle-row compact">
+              <input id="manual-watts-enabled" name="manualWattsEnabled" type="checkbox">
+              <span>Use manual watts</span>
+            </label>
+
+            <label id="manual-watts-field" class="manual-watts">
+              <span>Manual average watts</span>
+              <div class="with-unit">
+                <input id="watts" name="watts" type="number" inputmode="decimal" min="0" step="1" value="120">
+                <span>W</span>
+              </div>
+            </label>
+          </div>
+
+          <details class="advanced">
+            <summary>Advanced costs</summary>
+            <div class="field-grid two">
+              <label>
+                <span>Machine wear</span>
+                <div class="with-unit">
+                  <span>$</span>
+                  <input id="machine-hourly" name="machineHourly" type="number" inputmode="decimal" min="0" step="0.01" value="0">
+                  <span>/h</span>
+                </div>
+              </label>
+
+              <label>
+                <span>Labor/setup</span>
+                <div class="with-unit">
+                  <span>$</span>
+                  <input id="labor" name="labor" type="number" inputmode="decimal" min="0" step="0.01" value="0">
+                </div>
+              </label>
+
+              <label>
+                <span>Failure buffer</span>
+                <div class="with-unit">
+                  <input id="failure-rate" name="failureRate" type="number" inputmode="decimal" min="0" step="0.1" value="0">
+                  <span>%</span>
+                </div>
+              </label>
+
+              <label>
+                <span>Markup</span>
+                <div class="with-unit">
+                  <input id="markup" name="markup" type="number" inputmode="decimal" min="0" step="0.1" value="0">
+                  <span>%</span>
+                </div>
+              </label>
+
+              <label>
+                <span>Tax</span>
+                <div class="with-unit">
+                  <input id="tax" name="tax" type="number" inputmode="decimal" min="0" step="0.1" value="0">
+                  <span>%</span>
+                </div>
+              </label>
+            </div>
+          </details>
+        </form>
+      </section>
+
+      <aside class="panel result-panel" aria-labelledby="result-title">
+        <div class="panel-header">
+          <h2 id="result-title">Breakdown</h2>
+          <span id="status">Ready</span>
+        </div>
+
+        <output id="breakdown" aria-live="polite"></output>
+
+        <div class="command-box">
+          <div class="box-label">CLI</div>
+          <code id="command"></code>
+        </div>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

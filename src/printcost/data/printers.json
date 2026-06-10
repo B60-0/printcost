@@ -1,0 +1,344 @@
+[
+  {
+    "id": "bambu-a1-mini",
+    "brand": "Bambu Lab",
+    "family": "A series",
+    "display_name": "Bambu Lab A1 mini",
+    "estimated_average_watts": 70,
+    "confidence": "medium",
+    "aliases": ["a1-mini", "a1mini", "a1 mini"],
+    "notes": "Conservative runtime estimate. A review measured about 50 W after printing stabilized; another guide lists A1 mini average consumption near 0.09 kW.",
+    "sources": [
+      "https://3dprintbeginner.com/bambu-lab-a1-mini-and-ams-lite-review/",
+      "https://www.call-3d.com/blogs/upgrades/bambu-lab-power-consumption-review",
+      "https://bambulab.com/en/a1-mini/tech-specs"
+    ]
+  },
+  {
+    "id": "bambu-a1",
+    "brand": "Bambu Lab",
+    "family": "A series",
+    "display_name": "Bambu Lab A1",
+    "estimated_average_watts": 95,
+    "confidence": "medium",
+    "aliases": ["a1"],
+    "notes": "Estimate for PLA-style printing. Community reports include about 95 W during PLA printing, while broader guides show 50-200 W operational draw.",
+    "sources": [
+      "https://forum.bambulab.com/t/power-consumption-for-a1-printer/92095",
+      "https://www.call-3d.com/blogs/upgrades/bambu-lab-power-consumption-review",
+      "https://wiki.bambulab.com/en/general/power-consumption"
+    ]
+  },
+  {
+    "id": "bambu-p1p",
+    "brand": "Bambu Lab",
+    "family": "P series",
+    "display_name": "Bambu Lab P1P",
+    "estimated_average_watts": 100,
+    "confidence": "medium",
+    "aliases": ["p1p"],
+    "notes": "Estimate based on P1 family reports and general P1 guidance near 0.1 kW average runtime draw.",
+    "sources": [
+      "https://www.call-3d.com/blogs/upgrades/bambu-lab-power-consumption-review",
+      "https://forum.bambulab.com/t/p1s-power-consumption/173002",
+      "https://wiki.bambulab.com/en/general/power-consumption"
+    ]
+  },
+  {
+    "id": "bambu-p1s",
+    "brand": "Bambu Lab",
+    "family": "P series",
+    "display_name": "Bambu Lab P1S",
+    "estimated_average_watts": 100,
+    "confidence": "medium",
+    "aliases": ["p1s"],
+    "notes": "Conservative estimate. Community measurements commonly land around 60-130 W while printing depending on bed temperature, material, chamber, and ambient temperature.",
+    "sources": [
+      "https://forum.bambulab.com/t/p1s-power-consumption/173002",
+      "https://www.reddit.com/r/BambuLab/comments/1b3p835/for_those_wondering_about_their_p1s_power_usage/",
+      "https://wiki.bambulab.com/en/general/power-consumption"
+    ]
+  },
+  {
+    "id": "bambu-x1c",
+    "brand": "Bambu Lab",
+    "family": "X series",
+    "display_name": "Bambu Lab X1 Carbon",
+    "estimated_average_watts": 110,
+    "confidence": "medium",
+    "aliases": ["x1c", "x1-carbon", "x1 carbon"],
+    "notes": "Estimate for normal printing after warmup. Bambu forum measurements report roughly 100 W average with 103-135 W printing ranges and short higher spikes.",
+    "sources": [
+      "https://forum.bambulab.com/t/power-consumption-data/4180",
+      "https://forum.bambulab.com/t/power-consumption-data/4180?page=3",
+      "https://wiki.bambulab.com/en/general/power-consumption"
+    ]
+  },
+  {
+    "id": "bambu-x1e",
+    "brand": "Bambu Lab",
+    "family": "X series",
+    "display_name": "Bambu Lab X1E",
+    "estimated_average_watts": 120,
+    "confidence": "low",
+    "aliases": ["x1e"],
+    "notes": "Editable estimate. X1E official maximum input is higher than X1C/P1 series, but reliable average print-job measurements are harder to find.",
+    "sources": [
+      "https://wiki.bambulab.com/en/general/power-consumption",
+      "https://forum.bambulab.com/t/power-consumption-data/4180"
+    ]
+  },
+  {
+    "id": "bambu-h2d",
+    "brand": "Bambu Lab",
+    "family": "H series",
+    "display_name": "Bambu Lab H2D",
+    "estimated_average_watts": 250,
+    "confidence": "low",
+    "aliases": ["h2d"],
+    "notes": "Conservative editable estimate. H2D has high short warmup spikes; community reports for stabilized printing vary roughly around 200-350 W depending on material and chamber use.",
+    "sources": [
+      "https://wiki.bambulab.com/en/general/power-consumption",
+      "https://forum.bambulab.com/t/h2d-preheat-power-limits/172272",
+      "https://www.reddit.com/r/BambuLab/comments/1ptwu1k/real_power_consumption_of_the_h2d_measured_over/"
+    ]
+  },
+  {
+    "id": "prusa-core-one",
+    "brand": "Prusa",
+    "family": "CORE One",
+    "display_name": "Prusa CORE One",
+    "estimated_average_watts": 100,
+    "confidence": "medium",
+    "aliases": ["core-one", "core one", "original-core-one", "original core one"],
+    "notes": "Original CORE One preset. Public and reseller specs list the same 90 W PLA / 110 W ABS figures as the CORE One+ generation; the preset uses 100 W.",
+    "sources": [
+      "https://forum.prusa3d.com/forum/prusa-core-one-hardware-firmware-and-software-help/power-requirement/",
+      "https://www.3djake.com/prusa/core-one"
+    ]
+  },
+  {
+    "id": "prusa-core-one-plus",
+    "brand": "Prusa",
+    "family": "CORE One",
+    "display_name": "Prusa CORE One+",
+    "estimated_average_watts": 100,
+    "confidence": "high",
+    "aliases": ["core-one-plus", "core one plus", "core-one+", "core one+", "core-one-ultimate", "core one ultimate"],
+    "notes": "Official Prusa specs list printing consumption of 90 W for PLA and 110 W for ABS. The preset uses 100 W as a practical mixed-material average.",
+    "sources": [
+      "https://www.prusa3d.com/product/prusa-core-one/",
+      "https://forum.prusa3d.com/forum/prusa-core-one-hardware-firmware-and-software-help/power-requirement/"
+    ]
+  },
+  {
+    "id": "prusa-core-one-l",
+    "brand": "Prusa",
+    "family": "CORE One",
+    "display_name": "Prusa CORE One L",
+    "estimated_average_watts": 155,
+    "confidence": "high",
+    "aliases": ["core-one-l", "core one l", "core-one-xl", "core one xl"],
+    "notes": "Official Prusa specs list runtime draw at 90 W for PLA, 155 W for PETG, and 215 W for ASA, after a 630 W preheat phase. This preset uses the PETG value as a middle-of-the-road default.",
+    "sources": [
+      "https://www.prusa3d.com/product/prusa-core-one-l-2/",
+      "https://www.prusa3d.com/category/3d-printers/"
+    ]
+  },
+  {
+    "id": "prusa-xl-1-tool",
+    "brand": "Prusa",
+    "family": "XL",
+    "display_name": "Original Prusa XL Single-toolhead",
+    "estimated_average_watts": 150,
+    "confidence": "medium",
+    "aliases": ["prusa-xl", "xl", "xl-single", "xl-1-tool", "xl 1 tool", "xl single"],
+    "notes": "Editable estimate for the XL single-toolhead. Public measurements vary with bed tile usage and material; this stays below full-bed multi-tool reports while remaining conservative.",
+    "sources": [
+      "https://www.prusa3d.com/product/original-prusa-xl-single-toolhead-3d-printer/",
+      "https://forum.prusa3d.com/forum/original-prusa-xl-tool-changer-general-discussion-announcements-and-releases/does-anyone-know-the-max-power-draw-of-a-5-tool-xl/"
+    ]
+  },
+  {
+    "id": "prusa-xl-2-tool",
+    "brand": "Prusa",
+    "family": "XL",
+    "display_name": "Original Prusa XL 2-toolhead",
+    "estimated_average_watts": 180,
+    "confidence": "medium",
+    "aliases": ["xl-2-tool", "xl 2 tool", "xl-2h", "opxl2h"],
+    "notes": "Forum measurements include about 182 W while printing on a 2-toolhead XL with two bed tiles heated. Actual draw changes with heated bed area, material, and tool use.",
+    "sources": [
+      "https://www.prusa3d.com/product/original-prusa-xl-single-toolhead-3d-printer/",
+      "https://forum.prusa3d.com/forum/original-prusa-xl-tool-changer-general-discussion-announcements-and-releases/does-anyone-know-the-max-power-draw-of-a-5-tool-xl/"
+    ]
+  },
+  {
+    "id": "prusa-xl-5-tool",
+    "brand": "Prusa",
+    "family": "XL",
+    "display_name": "Original Prusa XL 5-toolhead",
+    "estimated_average_watts": 200,
+    "confidence": "medium",
+    "aliases": ["xl-5-tool", "xl 5 tool", "xl-5h", "opxl5h"],
+    "notes": "A user measurement for a 5-toolhead XL reported roughly 175-187 W once printing, with much higher heatup peaks. This preset rounds up for a conservative runtime estimate.",
+    "sources": [
+      "https://www.prusa3d.com/product/original-prusa-xl-single-toolhead-3d-printer/",
+      "https://forum.prusa3d.com/forum/original-prusa-xl-tool-changer-general-discussion-announcements-and-releases/does-anyone-know-the-max-power-draw-of-a-5-tool-xl/"
+    ]
+  },
+  {
+    "id": "prusa-mk4s",
+    "brand": "Prusa",
+    "family": "MK series",
+    "display_name": "Original Prusa MK4S",
+    "estimated_average_watts": 100,
+    "confidence": "high",
+    "aliases": ["mk4s", "original-prusa-mk4s", "original prusa mk4s"],
+    "notes": "Official Prusa specs list 80 W for PLA settings and 120 W for ABS settings. The preset uses 100 W as the midpoint.",
+    "sources": [
+      "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer/",
+      "https://help.prusa3d.com/article/faq-frequently-asked-questions_1932"
+    ]
+  },
+  {
+    "id": "prusa-mk4",
+    "brand": "Prusa",
+    "family": "MK series",
+    "display_name": "Original Prusa MK4",
+    "estimated_average_watts": 100,
+    "confidence": "medium",
+    "aliases": ["mk4", "original-prusa-mk4", "original prusa mk4"],
+    "notes": "Forum measurements put MK4 runtime draw around 80-130 W and close to 95 W on average for PLA-style settings. The preset rounds to 100 W.",
+    "sources": [
+      "https://forum.prusa3d.com/forum/english-forum-original-prusa-i3-mk4-general-discussion-announcements-and-releases/power-consumption-2/",
+      "https://help.prusa3d.com/article/faq-frequently-asked-questions_1932"
+    ]
+  },
+  {
+    "id": "prusa-mk3.9s",
+    "brand": "Prusa",
+    "family": "MK series",
+    "display_name": "Original Prusa MK3.9S",
+    "estimated_average_watts": 100,
+    "confidence": "low",
+    "aliases": ["mk3.9s", "mk39s", "mk3.9", "mk39"],
+    "notes": "Editable estimate based on MK-series power guidance and community measurements around 80-140 W depending on material and room temperature.",
+    "sources": [
+      "https://help.prusa3d.com/article/faq-frequently-asked-questions_1932",
+      "https://forum.prusa3d.com/forum/english-forum-original-prusa-i3-mk4-general-discussion-announcements-and-releases/power-consumption-2/"
+    ]
+  },
+  {
+    "id": "prusa-mk3.5s",
+    "brand": "Prusa",
+    "family": "MK series",
+    "display_name": "Original Prusa MK3.5S",
+    "estimated_average_watts": 100,
+    "confidence": "low",
+    "aliases": ["mk3.5s", "mk35s", "mk3.5", "mk35"],
+    "notes": "Editable estimate based on MK-series power guidance. Real draw depends heavily on bed temperature and material.",
+    "sources": [
+      "https://help.prusa3d.com/article/faq-frequently-asked-questions_1932",
+      "https://forum.prusa3d.com/forum/english-forum-original-prusa-i3-mk4-general-discussion-announcements-and-releases/power-consumption-2/"
+    ]
+  },
+  {
+    "id": "prusa-mk3s-plus",
+    "brand": "Prusa",
+    "family": "MK series",
+    "display_name": "Original Prusa i3 MK3S+",
+    "estimated_average_watts": 100,
+    "confidence": "medium",
+    "aliases": ["mk3s+", "mk3s-plus", "mk3s plus", "i3-mk3s+", "i3 mk3s+"],
+    "notes": "Prusa's MK-series FAQ lists 80 W for PLA and 120 W for ABS. Forum measurements for MK3S+ report about 80-140 W while running.",
+    "sources": [
+      "https://help.prusa3d.com/article/faq-frequently-asked-questions_1932",
+      "https://forum.prusa3d.com/forum/english-forum-original-prusa-i3-mk4-general-discussion-announcements-and-releases/power-consumption-2/"
+    ]
+  },
+  {
+    "id": "prusa-mk3s",
+    "brand": "Prusa",
+    "family": "MK series",
+    "display_name": "Original Prusa i3 MK3S/MK3",
+    "estimated_average_watts": 100,
+    "confidence": "medium",
+    "aliases": ["mk3s", "mk3", "i3-mk3s", "i3 mk3s", "i3-mk3", "i3 mk3"],
+    "notes": "Conservative estimate for common MK3-family printers. Prusa's MK-series FAQ lists 80 W PLA and 120 W ABS, while community measurements commonly sit around 100 W.",
+    "sources": [
+      "https://help.prusa3d.com/article/faq-frequently-asked-questions_1932",
+      "https://www.reddit.com/r/prusa3d/comments/c891q7/how_is_the_power_consumption_with_prusa_printers/"
+    ]
+  },
+  {
+    "id": "prusa-mk2.5s",
+    "brand": "Prusa",
+    "family": "MK series",
+    "display_name": "Original Prusa i3 MK2.5S/MK2S",
+    "estimated_average_watts": 100,
+    "confidence": "low",
+    "aliases": ["mk2.5s", "mk25s", "mk2.5", "mk25", "mk2s", "mk2"],
+    "notes": "Editable legacy estimate. Older i3-style Prusas are typically in the same rough 80-120 W runtime range for ordinary PLA/ABS prints, but model-specific public measurements are sparse.",
+    "sources": [
+      "https://help.prusa3d.com/article/faq-frequently-asked-questions_1932",
+      "https://www.reddit.com/r/prusa3d/comments/c891q7/how_is_the_power_consumption_with_prusa_printers/"
+    ]
+  },
+  {
+    "id": "prusa-mini-plus",
+    "brand": "Prusa",
+    "family": "MINI",
+    "display_name": "Original Prusa MINI+",
+    "estimated_average_watts": 65,
+    "confidence": "medium",
+    "aliases": ["mini+", "mini-plus", "mini plus", "prusa-mini", "prusa mini", "original-prusa-mini+"],
+    "notes": "Small-bed estimate. Community reports include about 40-50 W while printing PLA after heatup and around 100 W in another measured setup; this preset uses 65 W.",
+    "sources": [
+      "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-enclosure-bundle-5/",
+      "https://forum.prusa3d.com/forum/general-discussion-announcements-and-releases/prusa-mini-power-usage/"
+    ]
+  },
+  {
+    "id": "prusa-sl1s-speed",
+    "brand": "Prusa",
+    "family": "SL series",
+    "display_name": "Original Prusa SL1S SPEED",
+    "estimated_average_watts": 100,
+    "confidence": "medium",
+    "aliases": ["sl1s", "sl1s-speed", "sl1s speed"],
+    "notes": "Resin/SLA preset. A reseller specification lists SL1S energy consumption while printing at about 100 W (+/- 5 W); official product pages are used for model context.",
+    "sources": [
+      "https://www.prusa3d.com/product/original-prusa-sl1s-speed-3d-printer/",
+      "https://multi-3dprint.nl/prusa-sl1s-speed/"
+    ]
+  },
+  {
+    "id": "prusa-sl1",
+    "brand": "Prusa",
+    "family": "SL series",
+    "display_name": "Original Prusa SL1",
+    "estimated_average_watts": 80,
+    "confidence": "low",
+    "aliases": ["sl1"],
+    "notes": "Editable legacy resin-printer estimate. Public SL1 runtime wattage data is sparse; this is kept separate from SL1S so owners can tune it if measured locally.",
+    "sources": [
+      "https://blog.prusa3d.com/introducing-sl1s_fastest_desktop_sla_3d_printer_51436/",
+      "https://www.makerhacks.com/prusa-sl1-review/"
+    ]
+  },
+  {
+    "id": "prusa-pro-ht90",
+    "brand": "Prusa",
+    "family": "Pro",
+    "display_name": "Prusa Pro HT90",
+    "estimated_average_watts": 700,
+    "confidence": "low",
+    "aliases": ["ht90", "pro-ht90", "prusa-ht90"],
+    "notes": "Industrial high-temperature printer estimate. Prusa documents 1800-1900 W peak power, but average runtime draw depends strongly on chamber temperature, bed temperature, and polymer. This default is intentionally editable.",
+    "sources": [
+      "https://www.prusa3d.com/product/prusa-pro-ht90-eu-230v-2/",
+      "https://help.prusa3d.com/article/ht90-power-consumption_776005"
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+class Printcost < Formula
+  include Language::Python::Virtualenv
+
+  desc "Practical CLI calculator for real 3D print costs"
+  homepage "https://github.com/B60-0/printcost"
+  url "https://github.com/B60-0/printcost/archive/refs/tags/v0.1.0.tar.gz"
+  sha256 "<fill-this-after-release>"
+  license "MIT"
+
+  depends_on "python@3.13"
+
+  def install
+    virtualenv_install_with_resources
+  end
+
+  test do
+    assert_match "$1.64", shell_output("#{bin}/printcost --grams 82")
+    assert_match "Printer Presets", shell_output("#{bin}/printcost printers")
+  end
+end
